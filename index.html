@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <meta name="description" content="一纸镂空，千年匠心：人类非遗中国剪纸数字传习馆——含实时折剪窗花与纹样闯关双互动小游戏 H5 作品" />
+  <title>一纸镂空 · 人类非遗“中国剪纸”数字传习馆 H5</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="museum-bg" aria-hidden="true"></div>
+
+  <div class="exhibition-shell">
+    <!-- Desktop Left Curatorial Wall (Hidden on mobile <= 900px) -->
+    <aside class="curator-wall" aria-label="桌面端展览导览面板">
+      <div class="wall-tag">人类非物质文化遗产 · 数字传习馆</div>
+      <h2 class="wall-title">一纸镂空<br /><span>千年匠心</span></h2>
+      <p class="wall-desc">以当代艺术馆白盒策展视角呈现中国剪纸流派与刀法美学，内置《指尖折剪魔法窗花》与《非遗纹样闯关》两款可深度体验的互动小游戏。</p>
+
+      <div class="wall-status-card">
+        <div class="ws-head">游馆互动成就</div>
+        <div class="ws-item"><span>✂ 魔法窗花工坊</span><strong id="wallCutStatus">待执剪创作</strong></div>
+        <div class="ws-item"><span>🏆 非遗闯关段位</span><strong id="wallQuizStatus">待开启挑战</strong></div>
+      </div>
+
+      <div class="wall-shortcuts">
+        <button type="button" class="wall-cta" data-pav="pav-game1">✂ 立即体验：指尖折剪窗花</button>
+        <button type="button" class="wall-cta wall-cta--sec" data-pav="pav-game2">🏆 开启挑战：非遗纹样闯关</button>
+      </div>
+
+      <div class="wall-foot">
+        <div>马鞍山师范高等专科学校 · 新闻传播类专业</div>
+        <div>作者：<strong>黄思佳（24301054）</strong> · AIGC 综合占比 78.0%</div>
+      </div>
+    </aside>
+
+    <!-- Main Mobile-First Exhibition Device -->
+    <div class="device-frame" id="deviceFrame">
+      <!-- Clean Top Header -->
+      <header class="app-header">
+        <div class="brand-lockup">
+          <span class="paper-mark" aria-hidden="true">剪</span>
+          <div class="brand-text">
+            <strong>中国剪纸传习馆</strong>
+            <small>UNESCO 人类非遗 · 2009</small>
+          </div>
+        </div>
+        <button type="button" class="voice-chip" id="headerVoiceBtn" aria-label="播报或暂停馆内AI语音导览" aria-pressed="false">
+          <span id="headerVoiceIcon">▶</span>
+          <span id="headerVoiceText">AI 语音</span>
+        </button>
+      </header>
+
+      <!-- 1-Click Horizontal 7-Pavilion Ribbon (<= 1 click to ANY section!) -->
+      <nav class="pav-ribbon" id="pavRibbon" role="tablist" aria-label="七大展馆快速切换">
+        <button role="tab" aria-selected="true" class="pav-tab is-active" data-pav="pav-cover">序厅</button>
+        <button role="tab" aria-selected="false" class="pav-tab" data-pav="pav-schools">流派馆</button>
+        <button role="tab" aria-selected="false" class="pav-tab" data-pav="pav-craft">技法馆</button>
+        <button role="tab" aria-selected="false" class="pav-tab pav-tab--game" data-pav="pav-game1">✂ 折剪游戏</button>
+        <button role="tab" aria-selected="false" class="pav-tab pav-tab--game" data-pav="pav-game2">🏆 闯关游戏</button>
+        <button role="tab" aria-selected="false" class="pav-tab" data-pav="pav-voices">声画馆</button>
+        <button role="tab" aria-selected="false" class="pav-tab" data-pav="pav-ethics">透明声明</button>
+      </nav>
+
+      <!-- Active Pavilion Stage -->
+      <main class="pav-stage" id="pavStage">
+
+        <!-- ==================== PAVILION 1: SUNLIT COVER ==================== -->
+        <section class="pavilion pav-cover is-active" id="pav-cover" data-audio="welcome">
+          <div class="cover-art-wrap">
+            <img src="assets/images/paper_hero.jpg" alt="阳光下中国红立体多层镂空牡丹喜鹊剪纸艺术展品" class="cover-photo" />
+            <div class="cover-soft-wash"></div>
+            <span class="aigc-stamp">AIGC 纸雕意象主视觉</span>
+          </div>
+
+          <div class="cover-inner">
+            <div class="cover-head-card">
+              <div class="kicker-red">人类非物质文化遗产 · 互动传习 H5</div>
+              <h1 class="cover-h1">一纸镂空<br /><span>千年匠心</span></h1>
+              <p class="cover-lead">一把剪刀，一方红纸，在阳光与阴影之间镂刻中国人的岁时浪漫。探索南北流派，亲手折剪一朵会展开的窗花。</p>
+            </div>
+
+            <div class="cover-cta-group">
+              <button type="button" class="btn-primary-red" data-pav="pav-game1">✂ 直接开玩：指尖折剪窗花小游戏</button>
+              <div class="cover-sub-row">
+                <button type="button" class="btn-outline" data-pav="pav-schools">按序逛展馆 →</button>
+                <button type="button" class="btn-outline" data-play-audio="welcome">▶ 听序厅 AI 导览</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAVILION 2: THREE HERITAGE SCHOOLS ==================== -->
+        <section class="pavilion pav-scroll" id="pav-schools" data-audio="welcome">
+          <div class="sec-intro">
+            <span class="sec-kicker">PAVILION 02 · 南北三脉</span>
+            <h2 class="sec-h2">方寸红纸，万里异彩</h2>
+            <p class="sec-p">中国剪纸“北雄南秀”，各地因风土与工具之异衍生出璀璨流派。点击切换三大国家级非遗代表流派。</p>
+          </div>
+
+          <div class="school-switch" role="tablist" aria-label="选择中国剪纸流派">
+            <button role="tab" aria-selected="true" class="school-pill is-active" data-school="fuyang">安徽 · 阜阳</button>
+            <button role="tab" aria-selected="false" class="school-pill" data-school="yuxian">河北 · 蔚县</button>
+            <button role="tab" aria-selected="false" class="school-pill" data-school="ansai">陕西 · 安塞</button>
+          </div>
+
+          <article class="exhibit-card">
+            <div class="exhibit-frame">
+              <img src="assets/images/school_fuyang.jpg" alt="安徽阜阳传统红色镂空牡丹剪纸展品" id="schoolImg" />
+              <span class="exhibit-badge" id="schoolBadge">安徽代表 · 国家级非遗</span>
+              <span class="aigc-stamp aigc-stamp--tr">AIGC 展陈意象图</span>
+            </div>
+            <div class="exhibit-body">
+              <h3 id="schoolTitle">安徽阜阳剪纸</h3>
+              <p class="exhibit-sub" id="schoolSub">刚柔并济 · 纤巧秀丽中见浑厚灵动</p>
+              <p class="exhibit-desc" id="schoolDesc">作为皖北民间美术的璀璨代表，阜阳剪纸既具北方剪纸的饱满质朴，又融汇江淮水乡的精巧细腻。题材多取牡丹、游鱼、戏曲故事与节庆丰收，线条婉转流畅。</p>
+              <div class="exhibit-tags" id="schoolTags">
+                <span>以剪为主</span>
+                <span>线条纤巧</span>
+                <span>皖北民俗瑰宝</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="pav-footer-nav">
+            <button type="button" class="next-pav-btn" data-pav="pav-craft">前往下一馆：阳刻阴刻与非遗档案 →</button>
+          </div>
+        </section>
+
+        <!-- ==================== PAVILION 3: CRAFT & VERIFIED DATA ==================== -->
+        <section class="pavilion pav-scroll" id="pav-craft" data-audio="story">
+          <div class="sec-intro">
+            <span class="sec-kicker">PAVILION 03 · 技法与档案</span>
+            <h2 class="sec-h2">阳刻连筋，阴刻留白</h2>
+            <p class="sec-p">点击下方按钮实时切换「阳刻」与「阴刻」演示，一眼看懂千年剪纸的核心造型密码。</p>
+          </div>
+
+          <!-- Interactive Yangke vs Yinke Demo -->
+          <div class="cut-demo-card">
+            <div class="cut-demo-tabs" role="tablist">
+              <button role="tab" aria-selected="true" class="cut-mode-btn is-active" data-mode="yang">阳刻 · 线线相连</button>
+              <button role="tab" aria-selected="false" class="cut-mode-btn" data-mode="yin">阴刻 · 块面镂空</button>
+            </div>
+            <div class="cut-demo-stage" id="cutDemoStage">
+              <svg viewBox="0 0 260 150" class="cut-demo-svg" id="cutDemoSvg" role="img" aria-label="阳刻与阴刻剪纸技法对比演示">
+                <!-- Yangke (Positive lines) -->
+                <g id="svgYang" stroke="#C41E3A" stroke-width="3.2" fill="none">
+                  <circle cx="130" cy="75" r="54" />
+                  <circle cx="130" cy="75" r="46" stroke-dasharray="4 4" stroke-width="2" />
+                  <path d="M130 28 C144 46, 144 62, 130 75 C116 62, 116 46, 130 28 Z" />
+                  <path d="M130 122 C144 104, 144 88, 130 75 C116 88, 116 104, 130 122 Z" />
+                  <path d="M83 75 C101 61, 117 61, 130 75 C117 89, 101 89, 83 75 Z" />
+                  <path d="M177 75 C159 61, 143 61, 130 75 C143 89, 159 89, 177 75 Z" />
+                  <circle cx="130" cy="75" r="8" fill="#C41E3A" />
+                </g>
+                <!-- Yinke (Negative cutouts on red block) -->
+                <g id="svgYin" hidden>
+                  <circle cx="130" cy="75" r="56" fill="#C41E3A" />
+                  <path d="M130 30 C142 46, 142 60, 130 71 C118 60, 118 46, 130 30 Z" fill="#FAF8F5" />
+                  <path d="M130 120 C142 104, 142 90, 130 79 C118 90, 118 104, 130 120 Z" fill="#FAF8F5" />
+                  <path d="M85 75 C101 63, 115 63, 126 75 C115 87, 101 87, 85 75 Z" fill="#FAF8F5" />
+                  <path d="M175 75 C159 63, 145 63, 134 75 C145 87, 159 87, 175 75 Z" fill="#FAF8F5" />
+                  <circle cx="130" cy="75" r="7" fill="#FAF8F5" />
+                  <circle cx="96" cy="48" r="5" fill="#FAF8F5" />
+                  <circle cx="164" cy="48" r="5" fill="#FAF8F5" />
+                  <circle cx="96" cy="102" r="5" fill="#FAF8F5" />
+                  <circle cx="164" cy="102" r="5" fill="#FAF8F5" />
+                </g>
+              </svg>
+              <p class="cut-demo-caption" id="cutDemoCaption"><strong>阳刻技法：</strong>保留图案轮廓线条，剪去线条之外的空白，做到“千刻不落，万剪不断”，线条精细秀雅。</p>
+            </div>
+          </div>
+
+          <!-- Verified ICH Milestone Data -->
+          <div class="stat-cards">
+            <div class="stat-item">
+              <div class="stat-val">2006</div>
+              <div class="stat-lbl">国务院第一批国家级非遗<br />项目编号 VII-16</div>
+            </div>
+            <div class="stat-item stat-item--red">
+              <div class="stat-val">2009</div>
+              <div class="stat-lbl">入选联合国教科文组织<br />人类非遗代表作名录</div>
+            </div>
+          </div>
+
+          <div class="motif-bar-card">
+            <h3>中国剪纸两大核心装饰语汇</h3>
+            <div class="motif-row">
+              <div class="motif-chip"><strong>锯齿纹</strong><span>表现动物毛发、花瓣质感与光影律动</span></div>
+              <div class="motif-chip"><strong>月牙纹</strong><span>刻画衣褶、人物眉目与果蔬立体起伏</span></div>
+            </div>
+          </div>
+
+          <div class="fact-box">
+            <button type="button" class="fact-btn" id="factToggle" aria-expanded="false" aria-controls="factList">
+              🔍 查看权威非遗信源核查台账 ▾
+            </button>
+            <div class="fact-list" id="factList" hidden>
+              <ul>
+                <li><strong>国家级名录日期与编号</strong>（2006 年 5 月 20 日，第一批传统美术类 VII-16）：核查自中国非物质文化遗产网（ihchina.cn）。</li>
+                <li><strong>人类非遗时间</strong>（2009 年 10 月入选 UNESCO《人类非物质文化遗产代表作名录》）：核查自联合国教科文组织及新华网公报。</li>
+                <li><strong>蔚县/安塞/阜阳流派工艺特征</strong>：核查自中国非物质文化遗产网与新华社非遗专题报道。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pav-footer-nav">
+            <button type="button" class="next-pav-btn" data-pav="pav-game1">进入核心互动：指尖折剪窗花小游戏 ✂</button>
+          </div>
+        </section>
+
+        <!-- ==================== PAVILION 4: MINI-GAME 1 (INTERACTIVE SYMMETRIC PAPER-CUT) ==================== -->
+        <section class="pavilion pav-scroll" id="pav-game1" data-audio="welcome">
+          <div class="sec-intro">
+            <span class="sec-kicker">MINI-GAME 01 · 实时对称折剪工坊</span>
+            <h2 class="sec-h2">指尖折剪 · 魔法窗花</h2>
+            <p class="sec-p">在下方折叠红纸上<strong>用手指/鼠标自由涂划落剪</strong>（或点快捷花刀），然后点击<strong>“展开红纸”</strong>见证 360° 对称窗花奇迹！</p>
+          </div>
+
+          <!-- Game Controls Top -->
+          <div class="game-bar">
+            <div class="fold-group" role="group" aria-label="选择折纸瓣数">
+              <button type="button" class="fold-btn" data-folds="4">4 折四角</button>
+              <button type="button" class="fold-btn is-active" data-folds="6">6 折六瓣</button>
+              <button type="button" class="fold-btn" data-folds="8">8 折团花</button>
+            </div>
+            <div class="paper-colors" role="group" aria-label="选择彩纸颜色">
+              <button type="button" class="swatch is-active" data-pcolor="#C41E3A" style="background:#C41E3A" aria-label="中国红"></button>
+              <button type="button" class="swatch" data-pcolor="#B8532A" style="background:#B8532A" aria-label="朱砂橘"></button>
+              <button type="button" class="swatch" data-pcolor="#2F5E5B" style="background:#2F5E5B" aria-label="蔚县青"></button>
+            </div>
+          </div>
+
+          <!-- Interactive Cutting & Unfold Canvas Stage -->
+          <div class="cut-studio" id="cutStudio">
+            <div class="cut-stage-header">
+              <span id="cutModeTag">折叠态 · 请在红纸扇面上划出剪痕</span>
+              <span id="cutCountTag">已落剪：0 刀</span>
+            </div>
+            <div class="canvas-holder">
+              <canvas id="foldCanvas" width="320" height="320" aria-label="折纸剪裁画布"></canvas>
+              <canvas id="unfoldCanvas" width="320" height="320" hidden aria-label="展开后的360度对称窗花"></canvas>
+            </div>
+
+            <!-- Preset Folk Knife Stamps (Great for instant gorgeous cuts!) -->
+            <div class="stamp-row" id="stampRow">
+              <button type="button" class="stamp-btn" data-stamp="crescent">+ 月牙纹</button>
+              <button type="button" class="stamp-btn" data-stamp="sawtooth">+ 锯齿花边</button>
+              <button type="button" class="stamp-btn" data-stamp="diamond">+ 镂空菱心</button>
+              <button type="button" class="stamp-btn" data-stamp="petal">+ 莲瓣纹</button>
+            </div>
+
+            <div class="studio-actions">
+              <button type="button" class="act-sec" id="cutUndoBtn">撤销一刀</button>
+              <button type="button" class="act-sec" id="cutClearBtn">重新折纸</button>
+              <button type="button" class="act-main" id="cutUnfoldBtn">✨ 展开红纸</button>
+            </div>
+            <div class="export-row" id="cutExportRow" hidden>
+              <button type="button" class="act-sec" id="cutRefoldBtn">继续折回修剪</button>
+              <button type="button" class="act-save" id="cutSavePngBtn">保存我的窗花作品 (PNG)</button>
+            </div>
+            <p class="game-tip" id="cutStatus" aria-live="polite"></p>
+          </div>
+          <canvas id="exportPosterCanvas" width="900" height="1160" hidden></canvas>
+
+          <div class="pav-footer-nav">
+            <button type="button" class="next-pav-btn" data-pav="pav-game2">挑战小游戏二：非遗纹样段位闯关 🏆</button>
+          </div>
+        </section>
+
+        <!-- ==================== PAVILION 5: MINI-GAME 2 (5-ROUND FOLK QUIZ) ==================== -->
+        <section class="pavilion pav-scroll" id="pav-game2" data-audio="story">
+          <div class="sec-intro">
+            <span class="sec-kicker">MINI-GAME 02 · 非遗纹样闯关赛</span>
+            <h2 class="sec-h2">剪纸匠人段位挑战</h2>
+            <p class="sec-p">完成 5 道剪纸非遗与吉祥纹样趣味闯关题，解锁你的专属非遗传承段位勋章！</p>
+          </div>
+
+          <div class="quiz-shell" id="quizShell">
+            <!-- Active Quiz Screen -->
+            <div id="quizPlayView">
+              <div class="quiz-hud">
+                <span class="q-progress" id="qProgress">第 1 / 5 关</span>
+                <span class="q-combo" id="qCombo">连击 ×0</span>
+                <span class="q-score" id="qScore">0 分</span>
+              </div>
+              <div class="q-bar-track"><div class="q-bar-fill" id="qBarFill" style="width: 20%"></div></div>
+
+              <div class="q-card">
+                <div class="q-badge" id="qBadge">流派识真</div>
+                <h3 class="q-question" id="qQuestion">题目加载中...</h3>
+                <div class="q-options" id="qOptions"></div>
+                <div class="q-feedback" id="qFeedback" hidden></div>
+                <button type="button" class="q-next-btn" id="qNextBtn" hidden>进入下一关 →</button>
+              </div>
+            </div>
+
+            <!-- Final Rank Result Card -->
+            <div class="quiz-result" id="quizResultView" hidden>
+              <div class="rank-medal" id="rankMedal">🏅</div>
+              <div class="rank-label">恭喜解锁非遗传习段位</div>
+              <h3 class="rank-title" id="rankTitle">非遗剪纸宗师</h3>
+              <div class="rank-score-big" id="rankScoreBig">100 分</div>
+              <p class="rank-desc" id="rankDesc">你对南北剪纸流派、阴刻阳刻技法与传统吉祥纹样了如指掌！</p>
+              <div class="rank-actions">
+                <button type="button" class="btn-primary-red" id="quizReplayBtn">↺ 再战一局</button>
+                <button type="button" class="btn-outline" data-pav="pav-game1">✂ 去剪一朵窗花</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAVILION 6: VOICES & LIVING HERITAGE ==================== -->
+        <section class="pavilion pav-scroll" id="pav-voices" data-audio="story">
+          <div class="sec-intro">
+            <span class="sec-kicker">PAVILION 06 · 声画与活态传承</span>
+            <h2 class="sec-h2">听见剪刀落纸的时代回响</h2>
+            <p class="sec-p">收听 AIGC 纪录片男声专题播报，了解这门千年指尖艺术在当代校园与数字时代的鲜活生命力。</p>
+          </div>
+
+          <div class="audio-essay-card">
+            <div class="ae-top">
+              <button type="button" class="ae-play" id="storyPlayBtn" data-play-audio="story" aria-label="播放非遗之声专题播报">▶</button>
+              <div class="ae-info">
+                <span class="ae-tag">AIGC 纪录片播报 · YunyangNeural</span>
+                <h3>《红纸里的中国浪漫》</h3>
+                <input type="range" min="0" max="100" value="0" id="storyScrubber" class="ae-range" aria-label="播放进度" />
+                <div class="ae-times"><span id="storyCur">00:00</span><span id="storyDur">00:20</span></div>
+              </div>
+            </div>
+            <button type="button" class="ae-script-btn" id="storyScriptBtn" aria-expanded="false" aria-controls="storyScriptBox">展开无障碍完整文字稿 ▾</button>
+            <p class="ae-script-box" id="storyScriptBox" hidden>“从皖北阜阳的纤巧秀丽，到河北蔚县的阴刻点彩，再到黄土高原安塞窗花的质朴热烈，中国剪纸以锯齿纹和月牙纹两大基本语汇，勾勒出莲年有余、喜上眉梢的美好祈愿。如今，这项古老技艺正走进校园课堂与数字交互空间，在年轻一代指尖续写新的篇章。”</p>
+          </div>
+
+          <div class="story-cards">
+            <article class="sc-item">
+              <b>01 · 岁时烟火</b>
+              <h4>贴在窗棂上的吉祥密码</h4>
+              <p>从春节团花、婚嫁喜字到端午艾虎，剪纸伴随中国人四季流转，把祈福纳祥的心愿剪进日常光影。</p>
+            </article>
+            <article class="sc-item">
+              <b>02 · 美育传习</b>
+              <h4>从乡土作坊走进高校课堂</h4>
+              <p>越来越多高校与中小学开设非遗剪纸工坊，让青年一代在折纸与运剪间读懂东方对称美学。</p>
+            </article>
+            <article class="sc-item">
+              <b>03 · 数字破圈</b>
+              <h4>用交互游戏激活古老手艺</h4>
+              <p>通过 H5 实时对称折剪与趣味闯关，打破地域与工具门槛，让每一次滑动屏幕都成为一次非遗轻体验。</p>
+            </article>
+          </div>
+
+          <div class="pav-footer-nav">
+            <button type="button" class="next-pav-btn" data-pav="pav-ethics">查看尾声：AIGC 透明披露与声明 →</button>
+          </div>
+        </section>
+
+        <!-- ==================== PAVILION 7: ETHICS & AIGC DISCLOSURE ==================== -->
+        <section class="pavilion pav-scroll" id="pav-ethics" data-audio="welcome">
+          <div class="sec-intro">
+            <span class="sec-kicker">PAVILION 07 · 学术规范与透明声明</span>
+            <h2 class="sec-h2">人机协同，致敬非遗真实底色</h2>
+          </div>
+
+          <div class="aigc-plaque">
+            <div>
+              <div class="ap-title">环节加权 AIGC 综合占比</div>
+              <div class="ap-sub">符合 ≥60% 及文案/视觉双核心 ≥50% 标准</div>
+            </div>
+            <div class="ap-num">78.0<span>%</span></div>
+          </div>
+
+          <div class="ap-table">
+            <div><span>文案与策划（权重 25%）</span><b>AI 80%</b></div>
+            <div><span>视觉与素材（权重 30%）</span><b>AI 90%</b></div>
+            <div><span>技术与实现（权重 20%）</span><b>AI 75%</b></div>
+            <div><span>数据分析与图表（权重 15%）</span><b>AI 70%</b></div>
+            <div><span>测试与优化（权重 10%）</span><b>AI 55%</b></div>
+          </div>
+
+          <div class="pledge-card">
+            <h3>新闻传播伦理与版权合规声明</h3>
+            <p>1. <strong>显著标注</strong>：本作品中所有立体纸雕主视觉与三大流派展陈插画均由智谱清言 CogView-3-Flash 生成，语音导览由 Edge-TTS 神经语音合成，均已醒目标注，不冒充纪实摄影。</p>
+            <p>2. <strong>事实核查</strong>：中国剪纸入选国家级非遗（2006，VII-16）与联合国教科文组织人类非遗（2009）及阜阳、蔚县、安塞流派特征均经人工核查自中国非物质文化遗产网及新华社。</p>
+            <p>3. <strong>绿色体验</strong>：全站不含弹窗广告、无诱导转发与深度伪造，配备完整语音文字稿与清晰视觉对比度。</p>
+          </div>
+
+          <footer class="colophon">
+            <p class="cp-school">马鞍山师范高等专科学校 · 新闻传播类专业</p>
+            <p class="cp-author">《H5 技术与制作》期末结课大作业 · 作者：黄思佳（24301054）· 2026 年 12 月</p>
+            <button type="button" class="btn-outline" data-pav="pav-cover">↑ 返回序厅重新逛展</button>
+          </footer>
+        </section>
+
+      </main>
+
+      <audio id="museumAudio" preload="metadata"></audio>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

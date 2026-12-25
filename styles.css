@@ -1,0 +1,1333 @@
+/* ============================================================
+   一纸镂空 · 中国剪纸数字传习馆 Design System
+   Contemporary Oriental Art-Museum White-Box Exhibition Style
+   100% distinct from classmates' dark/blue/slate themes!
+   - Gallery Snow-Rice Paper: #FAF8F5
+   - Paper-Cut Crimson: #C41E3A
+   - Soft Blush Paper: #FCEEEA
+   - Sage Leaf (Yuxian Polychrome): #3F6A58
+   - Ink Charcoal: #231F20
+   ============================================================ */
+
+:root {
+  --snow-paper: #FAF8F5;
+  --pure-card: #FFFFFF;
+  --blush-paper: #FCEEEA;
+  --crimson: #C41E3A;
+  --crimson-dark: #9B162C;
+  --coral-warm: #E05A47;
+  --sage: #3F6A58;
+  --sage-soft: #E9F2EE;
+  --ink: #231F20;
+  --ink-body: #4E4A4B;
+  --ink-muted: #827B7D;
+  --line-soft: rgba(35, 31, 32, 0.1);
+  --line-red: rgba(196, 30, 58, 0.24);
+
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
+  --font-mono: "DIN Alternate", "Consolas", ui-monospace, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-sans);
+  background: #EFEAE2;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
+}
+
+/* ==================== DESKTOP WHITE-BOX MUSEUM WALL ==================== */
+.museum-bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 16%, rgba(196, 30, 58, 0.08), transparent 40%),
+    radial-gradient(circle at 88% 82%, rgba(63, 106, 88, 0.09), transparent 42%),
+    linear-gradient(135deg, #F6F2EC 0%, #ECE5DA 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.exhibition-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 52px;
+  padding: 20px;
+}
+
+.curator-wall {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wall-tag {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--crimson);
+  background: var(--blush-paper);
+  border: 1px solid var(--line-red);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.wall-title {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  line-height: 1.18;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+}
+
+.wall-title span {
+  color: var(--crimson);
+}
+
+.wall-desc {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink-body);
+}
+
+.wall-status-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 24px rgba(35, 31, 32, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ws-head {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+.ws-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--ink-body);
+}
+
+.ws-item strong {
+  color: var(--crimson);
+  font-size: 12.5px;
+}
+
+.wall-shortcuts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wall-cta {
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: none;
+  background: var(--crimson);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.wall-cta:hover {
+  background: var(--crimson-dark);
+}
+
+.wall-cta--sec {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1px solid var(--line-soft);
+}
+
+.wall-cta--sec:hover {
+  background: var(--blush-paper);
+  border-color: var(--line-red);
+}
+
+.wall-foot {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--line-soft);
+  padding-top: 12px;
+}
+
+/* ==================== MOBILE DEVICE FRAME ==================== */
+.device-frame {
+  position: relative;
+  width: 416px;
+  height: min(848px, calc(100dvh - 36px));
+  background: var(--snow-paper);
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 24px 64px rgba(35, 31, 32, 0.16),
+    0 0 0 8px #FFFFFF,
+    0 0 0 9px rgba(35, 31, 32, 0.08);
+}
+
+@media (max-width: 900px) {
+  .curator-wall, .museum-bg {
+    display: none;
+  }
+  .exhibition-shell {
+    padding: 0;
+    display: block;
+  }
+  .device-frame {
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* ==================== HEADER & 1-CLICK RIBBON ==================== */
+.app-header {
+  height: 52px;
+  padding: 0 14px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.paper-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--crimson);
+  color: #FFFFFF;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-text strong {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.brand-text small {
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+.voice-chip {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-red);
+  background: var(--blush-paper);
+  color: var(--crimson);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.voice-chip.is-playing {
+  background: var(--crimson);
+  color: #FFFFFF;
+}
+
+.pav-ribbon {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--line-soft);
+  overflow-x: auto;
+  flex-shrink: 0;
+  scrollbar-width: none;
+}
+
+.pav-ribbon::-webkit-scrollbar {
+  display: none;
+}
+
+.pav-tab {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-soft);
+  background: var(--snow-paper);
+  color: var(--ink-body);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pav-tab--game {
+  border-color: var(--line-red);
+  color: var(--crimson);
+  background: #FFF7F5;
+}
+
+.pav-tab.is-active {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #FFFFFF;
+}
+
+/* ==================== PAVILION VIEWPORT ==================== */
+.pav-stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.pavilion {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  background: var(--snow-paper);
+}
+
+.pavilion.is-active {
+  display: flex;
+}
+
+.pavilion.pav-scroll.is-active {
+  display: block;
+}
+
+.pav-scroll {
+  overflow-y: auto;
+  padding: 18px 18px 28px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pav-scroll::-webkit-scrollbar {
+  width: 3px;
+}
+.pav-scroll::-webkit-scrollbar-thumb {
+  background: rgba(196, 30, 58, 0.25);
+}
+
+.sec-intro {
+  margin-bottom: 14px;
+}
+
+.sec-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--sage);
+  margin-bottom: 4px;
+}
+
+.sec-h2 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.sec-p {
+  font-size: 13.5px;
+  line-height: 1.66;
+  color: var(--ink-body);
+}
+
+.aigc-stamp {
+  position: absolute;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
+  border: 1px solid var(--line-soft);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.aigc-stamp--tr {
+  top: 10px;
+  right: 10px;
+}
+
+/* ==================== PAVILION 1: COVER ==================== */
+.pav-cover {
+  overflow: hidden;
+}
+
+.cover-art-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cover-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cover-soft-wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(250, 248, 245, 0.88) 0%, rgba(250, 248, 245, 0.42) 42%, rgba(250, 248, 245, 0.14) 68%, rgba(250, 248, 245, 0.94) 100%);
+}
+
+.cover-art-wrap .aigc-stamp {
+  bottom: 122px;
+  left: 16px;
+}
+
+.cover-inner {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  padding: 20px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cover-head-card {
+  max-width: 295px;
+}
+
+.kicker-red {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--crimson);
+  margin-bottom: 6px;
+}
+
+.cover-h1 {
+  font-family: var(--font-serif);
+  font-size: 42px;
+  line-height: 1.14;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.cover-h1 span {
+  color: var(--crimson);
+}
+
+.cover-lead {
+  font-size: 13.5px;
+  line-height: 1.66;
+  color: #363031;
+}
+
+.cover-cta-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.btn-primary-red {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #C41E3A, #A3152E);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(196, 30, 58, 0.3);
+}
+
+.cover-sub-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-outline {
+  padding: 10px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--line-red);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ==================== PAVILION 2: SCHOOLS ==================== */
+.school-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.school-pill {
+  padding: 9px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  background: #FFFFFF;
+  color: var(--ink-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.school-pill.is-active {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #FFFFFF;
+}
+
+.exhibit-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line-soft);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(35, 31, 32, 0.06);
+}
+
+.exhibit-frame {
+  position: relative;
+  aspect-ratio: 4 / 2.8;
+  overflow: hidden;
+  background: var(--blush-paper);
+}
+
+.exhibit-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.exhibit-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--crimson);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.exhibit-body {
+  padding: 15px 14px;
+}
+
+.exhibit-body h3 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.exhibit-sub {
+  font-size: 12px;
+  color: var(--crimson);
+  font-weight: 600;
+  margin: 3px 0 9px;
+}
+
+.exhibit-desc {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink-body);
+  margin-bottom: 12px;
+}
+
+.exhibit-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.exhibit-tags span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--sage);
+  background: var(--sage-soft);
+  padding: 4px 9px;
+  border-radius: 7px;
+}
+
+.pav-footer-nav {
+  margin-top: 16px;
+}
+
+.next-pav-btn {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-red);
+  background: #FFFFFF;
+  color: var(--crimson);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==================== PAVILION 3: CRAFT & DATA ==================== */
+.cut-demo-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.cut-demo-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--snow-paper);
+  padding: 4px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.cut-mode-btn {
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--ink-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cut-mode-btn.is-active {
+  background: var(--crimson);
+  color: #FFFFFF;
+}
+
+.cut-demo-svg {
+  width: 100%;
+  max-height: 150px;
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.cut-demo-caption {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink-body);
+  background: var(--snow-paper);
+  padding: 9px 11px;
+  border-radius: 10px;
+}
+
+.stat-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.stat-item {
+  background: #FFFFFF;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 13px 12px;
+  text-align: center;
+}
+
+.stat-item--red {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #FFFFFF;
+}
+
+.stat-val {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.stat-item--red .stat-val {
+  color: #FFFFFF;
+}
+
+.stat-lbl {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+
+.stat-item--red .stat-lbl {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.motif-bar-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 13px;
+  margin-bottom: 12px;
+}
+
+.motif-bar-card h3 {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  margin-bottom: 9px;
+}
+
+.motif-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.motif-chip {
+  background: var(--blush-paper);
+  border-radius: 10px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.motif-chip strong {
+  color: var(--crimson);
+  font-size: 13px;
+}
+
+.motif-chip span {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-body);
+}
+
+.fact-box {
+  background: #FFFFFF;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.fact-btn {
+  width: 100%;
+  padding: 11px 13px;
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fact-list {
+  padding: 0 13px 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.fact-list ul {
+  padding-left: 16px;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-body);
+}
+
+/* ==================== PAVILION 4: MINI-GAME 1 (PAPER-CUTTING STUDIO) ==================== */
+.game-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.fold-group {
+  display: flex;
+  gap: 5px;
+}
+
+.fold-btn {
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--line-soft);
+  background: #FFFFFF;
+  color: var(--ink-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fold-btn.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+.paper-colors {
+  display: flex;
+  gap: 6px;
+}
+
+.swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+}
+
+.swatch.is-active {
+  box-shadow: 0 0 0 2px var(--ink);
+  transform: scale(1.1);
+}
+
+.cut-studio {
+  background: #FFFFFF;
+  border: 1px solid var(--line-soft);
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: 0 10px 26px rgba(35, 31, 32, 0.06);
+}
+
+.cut-stage-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.cut-stage-header span:last-child {
+  color: var(--crimson);
+  font-weight: 700;
+}
+
+.canvas-holder {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #F6F1E9;
+  border: 1px dashed rgba(196, 30, 58, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+#foldCanvas, #unfoldCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.stamp-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.stamp-btn {
+  padding: 7px 3px;
+  border-radius: 8px;
+  border: 1px solid var(--line-red);
+  background: var(--blush-paper);
+  color: var(--crimson);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.studio-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 7px;
+}
+
+.export-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.act-sec {
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  background: var(--snow-paper);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.act-main {
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: none;
+  background: var(--crimson);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.act-save {
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: none;
+  background: var(--sage);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.game-tip {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--sage);
+  text-align: center;
+  min-height: 15px;
+}
+
+/* ==================== PAVILION 5: MINI-GAME 2 (QUIZ) ==================== */
+.quiz-shell {
+  background: #FFFFFF;
+  border: 1px solid var(--line-soft);
+  border-radius: 18px;
+  padding: 16px 14px;
+  box-shadow: 0 10px 26px rgba(35, 31, 32, 0.06);
+}
+
+.quiz-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.q-progress { color: var(--ink-muted); }
+.q-combo { color: var(--sage); background: var(--sage-soft); padding: 2px 8px; border-radius: 999px; }
+.q-score { color: var(--crimson); font-family: var(--font-mono); font-size: 14px; }
+
+.q-bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--snow-paper);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.q-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--crimson), var(--coral-warm));
+  transition: width 0.3s ease;
+}
+
+.q-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--crimson);
+  background: var(--blush-paper);
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.q-question {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.48;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.q-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.q-opt {
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1px solid var(--line-soft);
+  background: var(--snow-paper);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.q-opt:hover:not(:disabled) {
+  border-color: var(--crimson);
+  background: var(--blush-paper);
+}
+
+.q-opt.is-correct {
+  background: var(--sage-soft);
+  border-color: var(--sage);
+  color: #1D4B39;
+}
+
+.q-opt.is-wrong {
+  background: #FDE8E8;
+  border-color: var(--crimson);
+  color: var(--crimson-dark);
+}
+
+.q-feedback {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--snow-paper);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-body);
+}
+
+.q-next-btn {
+  margin-top: 12px;
+  width: 100%;
+  padding: 11px;
+  border-radius: 11px;
+  border: none;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quiz-result {
+  text-align: center;
+  padding: 14px 6px;
+}
+
+.rank-medal {
+  font-size: 46px;
+  margin-bottom: 6px;
+}
+
+.rank-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.rank-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  color: var(--crimson);
+  margin: 4px 0;
+}
+
+.rank-score-big {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.rank-desc {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-body);
+  margin-bottom: 16px;
+}
+
+.rank-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* ==================== PAVILION 6: VOICES ==================== */
+.audio-essay-card {
+  background: var(--sage);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.ae-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.ae-play {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: #FFFFFF;
+  color: var(--sage);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ae-info {
+  flex: 1;
+}
+
+.ae-tag {
+  font-size: 10.5px;
+  color: #CFE9DE;
+}
+
+.ae-info h3 {
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  margin: 2px 0 6px;
+}
+
+.ae-range {
+  width: 100%;
+  accent-color: #FFFFFF;
+}
+
+.ae-times {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ae-script-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ae-script-box {
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.story-cards {
+  display: grid;
+  gap: 10px;
+}
+
+.sc-item {
+  background: #FFFFFF;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 13px 14px;
+}
+
+.sc-item b {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--crimson);
+}
+
+.sc-item h4 {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  margin: 3px 0 5px;
+}
+
+.sc-item p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+
+/* ==================== PAVILION 7: ETHICS ==================== */
+.aigc-plaque {
+  background: var(--crimson);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.ap-title {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.ap-sub {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 3px;
+}
+
+.ap-num {
+  font-family: var(--font-mono);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ap-num span {
+  font-size: 16px;
+}
+
+.ap-table {
+  background: #FFFFFF;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.ap-table div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--ink-body);
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--line-soft);
+}
+
+.ap-table div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ap-table b {
+  font-family: var(--font-mono);
+  color: var(--crimson);
+}
+
+.pledge-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.pledge-card h3 {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  margin-bottom: 8px;
+}
+
+.pledge-card p {
+  font-size: 12.5px;
+  line-height: 1.66;
+  color: var(--ink-body);
+  margin-bottom: 6px;
+}
+
+.colophon {
+  text-align: center;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.cp-school {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.cp-author {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin: 4px 0 12px;
+}
